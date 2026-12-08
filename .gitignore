@@ -1,0 +1,14 @@
+# Local config: names your subscription and maybe your e-mail/IP. Never commit.
+sandbox.local.json
+*.local.json
+# Build output and scan results
+*.compiled.json
+bicep/**/*.json
+reports/
+snapshots/
+__pycache__/
+.pytest_cache/
+.venv/
+.env
+*.pfx
+*.pem

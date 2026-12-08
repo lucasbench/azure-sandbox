@@ -1,0 +1,8 @@
+{
+  "subscription": "AI-Lab",
+  "location": "eastus",
+  "resourceGroup": "rg-sandbox",
+  "budgetAmount": 5,
+  "alertEmail": "",
+  "myIp": ""
+}

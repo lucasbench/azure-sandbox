@@ -1,0 +1,27 @@
+# Compiles the Bicep and checks the compiled template for the secure settings
+# on every push and PR. No Azure sign-in, nothing is deployed.
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Bicep
+        run: |
+          az bicep install
+          az bicep build --file bicep/main.bicep --stdout > /dev/null
+      - name: Check shell scripts
+        run: bash -n scripts/*.sh
+      - name: Template checks
+        run: |
+          pip install pytest
+          python -m pytest -q tests
